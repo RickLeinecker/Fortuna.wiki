@@ -14,7 +14,7 @@ The section is divided into the following areas:
 
 **tl;dr Version: The general flow for this should be as follows:**
 
-[[Create Or Assign An Issue To Yourself|General Workflow Guidelines#Create Or Assign An Issue To Yourself]] --> [[Create New Branch For That Issue|General Workflow Guidelines#Creating A Branch For Your Issue]] --> [[Develop Your Stuffs|General Workflow Guidelines#Developing Your Solution]] --> [[Pull "master" Branch In|General Workflow Guidelines#Pull Master Branch Into Working Branch]] --> [[Resolve Merge Conflicts (If Any)|General Workflow Guidelines#Resolving Merge Conflicts]] --> [[Create Pull Request|General Workflow Guidelines#Make Your Pull Request]] --> Update Branch Based On Requested Changes (If Any) --> Merge Into Master Upon Approval
+[[Create Or Assign An Issue To Yourself|General Workflow Guidelines#Create Or Assign An Issue To Yourself]] --> [[Create New Branch For That Issue|General Workflow Guidelines#Creating A Branch For Your Issue]] --> [[Develop Your Stuffs|General Workflow Guidelines#Developing Your Solution]] --> [[Pull "master" Branch In|General Workflow Guidelines#Pull Master Branch Into Working Branch]] --> [[Resolve Merge Conflicts (If Any)|General Workflow Guidelines#Resolving Merge Conflicts]] --> [[Create Pull Request|General Workflow Guidelines#Make Your Pull Request]] --> [[Update Branch With Requested Changes (If Any)|General Workflow Guidelines#Update Branch With Requested Changes]] --> [[Merge Into Master Upon Approval|General Workflow Guidelines#Merge Into Master Upon Approval]]
 
 ### Create Or Assign An Issue To Yourself
 
@@ -34,7 +34,7 @@ An example of the above formatting would be: If you're working an issue to add a
 
 Do work. Your way. That's all.
 
-**(Optional, but good to do):** Sometimes the `master` branch might be updated due to others' pull requests merging in while you're working on your issue. So to not be completely behind the progress of the `master` branch, pulling the updated `master` from GitHub into your branch is often a good thing to do, so the files that don't have anything to do with your issue are up to date. Doing this may cause [[merge conflicts|General-Workflow-Guidelines#Resolving-Merge-Conflicts]] that you'll need to solve. Update your branch that is up in GitHub accordingly once everything is fine.
+**(Optional, but good to do):** Sometimes the `master` branch might be updated due to others' pull requests merging in while you're working on your issue. So to not be completely behind the progress of the `master` branch, pulling the updated `master` from GitHub into your branch regularly is often a good thing to do, so the files that don't have anything to do with your issue are up to date. Doing this may cause [[merge conflicts|General-Workflow-Guidelines#Resolving-Merge-Conflicts]] that you'll need to solve. Update your branch that is up in GitHub accordingly once everything is fine.
 
 ### Pull Master Branch Into Working Branch
 
@@ -53,12 +53,18 @@ In the end, you'll have one of three choices:
 
 Once you pulled the `master` branch in and fixed any merge conflicts, make sure your remote branch is updated with your local branch. After that, you can make your pull request to merge your branch into the `master` branch on GitHub.
 
-There are a couple of things you should do when making your PR:
-* Make a link in the PR to the issue you are working on.
-  * You can do this by writing `Closes Issue #{Issue Number}`, where Issue Number is the number of the issue in the **Issues** tab. The `Closes` keyword will automatically close the issue on the **Issue Tab** when the PR is merged.
+There are a couple of things you should do when making your pull request:
+* Make a link in the pull request to the issue you are working on.
+  * You can do this by writing `Closes Issue #{Issue Number}`, where Issue Number is the number of the issue in the **Issues** tab. The `Closes` keyword will automatically close the issue on the **Issue Tab** when the pull request is merged.
 * A brief description of the implementation. Short, but enough for us to understand.
 * A description of a way to verify that the implementation is working as it should.
 
-After all this is done, you can finalize your PR by adding any requested reviewers and labels for the PR. Then you can submit the pull request.
+After all this is done, you can finalize your pull request by adding any requested reviewers and labels. Then you can submit the pull request. Be sure to communicate out to anyone you want to specifically review the pull request.
 
+### Update Branch With Requested Changes
 
+After someone has reviewed your pull request, likely they'll have some suggested changes for you. So you can either update your local branch to adjust to those changes, or explain why you shouldn't implement the changes. After the discussions are finished and both sides are satisfied, the reviewer will approve your updates.
+
+### Merge Into Master Upon Approval
+
+Once your pull request is approved, you can merge the pull request to the `master` branch. Typically have the person who created the pull request merge the pull request, unless you're requested by the creator to merge it in their stead.
