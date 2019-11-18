@@ -14,7 +14,7 @@ The section is divided into the following areas:
 
 **tl;dr Version: The general flow for this should be as follows:**
 
-[[Create Or Assign An Issue To Yourself|General-Workflow-Guidelines#Create-Or-Assign-An-Issue-To-Yourself]] --> [[Create New Branch For That Issue|General-Workflow-Guidelines#Creating-A-Branch-For-Your-Issue]] --> Develop Your Stuffs --> Pull `master` Branch Into Working Branch --> Resolve Merge Conflicts (If Any) --> Create Pull Request --> Update Branch Based On Requested Changes (If Any) --> Merge Into Master Upon Approval
+[[Create Or Assign An Issue To Yourself|General Workflow Guidelines#Create Or Assign An Issue To Yourself]] --> [[Create New Branch For That Issue|General Workflow Guidelines#Creating A Branch For Your Issue]] --> [[Develop Your Stuffs|General Workflow Guidelines#Developing Your Solution]] --> [[Pull "master" Branch In|General Workflow Guidelines#Pull Master Branch Into Working Branch]] --> [[Resolve Merge Conflicts (If Any)|General Workflow Guidelines#Resolving Merge Conflicts]] --> [[Create Pull Request|General Workflow Guidelines#Make Your Pull Request]] --> Update Branch Based On Requested Changes (If Any) --> Merge Into Master Upon Approval
 
 ### Create Or Assign An Issue To Yourself
 
@@ -29,3 +29,36 @@ When creating an issue, also include a label for the issue. The labels are alrea
 Once you have an issue assigned for yourself, it's good practice to make a new branch for that specific issue from the master branch. Give an appropriate name for the branch so people can see what is happening in the branch. An example of a naming format would be ***"part of the project you're working on/what you're doing"***.
 
 An example of the above formatting would be: If you're working an issue to add a API for retrieving marketplace sales, the naming would be like `api/creating-marketplace-sales-retrieval-api` (could be shorter, but nevermind that).
+
+### Developing Your Solution
+
+Do work. Your way. That's all.
+
+**(Optional, but good to do):** Sometimes the `master` branch might be updated due to others' pull requests merging in while you're working on your issue. So to not be completely behind the progress of the `master` branch, pulling the updated `master` from GitHub into your branch is often a good thing to do, so the files that don't have anything to do with your issue are up to date. Doing this may cause [[merge conflicts|General-Workflow-Guidelines#Resolving-Merge-Conflicts]] that you'll need to solve. Update your branch that is up in GitHub accordingly once everything is fine.
+
+### Pull Master Branch Into Working Branch
+
+Once you finish your implementation. It's good to pull the most updated version of the `master` branch into your working branch to make sure files that don't have anything to do with your issue are up to date. It also ensures you don't run into the following....
+
+### Resolving Merge Conflicts
+
+Ah, the dreaded merge conflict. The reasons these happen are too much to list. The typical reason for these is that a file that you're currently editing has also been edited by someone else when you pulled a branch into yours (in this case, `master`). 
+
+In the end, you'll have one of three choices:
+* Use only the edits **in the file you're pulling in** (in our case, the `master` branch version)
+* Use only the edits **from your file** (your file on your branch)
+* Combine both edits from each, if both are necessary.
+
+### Make Your Pull Request
+
+Once you pulled the `master` branch in and fixed any merge conflicts, make sure your remote branch is updated with your local branch. After that, you can make your pull request to merge your branch into the `master` branch on GitHub.
+
+There are a couple of things you should do when making your PR:
+* Make a link in the PR to the issue you are working on.
+  * You can do this by writing `Closes Issue #{Issue Number}`, where Issue Number is the number of the issue in the **Issues** tab. The `Closes` keyword will automatically close the issue on the **Issue Tab** when the PR is merged.
+* A brief description of the implementation. Short, but enough for us to understand.
+* A description of a way to verify that the implementation is working as it should.
+
+After all this is done, you can finalize your PR by adding any requested reviewers and labels for the PR. Then you can submit the pull request.
+
+
