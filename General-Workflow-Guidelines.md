@@ -22,4 +22,10 @@ Issues should be created for any work to be done. They can be made in the **Issu
 
 You can also create an issue for yourself, but ***make sure there isn't an issue that covers what you're planning to work on already.***
 
+When creating an issue, also include a label for the issue. The labels are already created for everyone's parts.
+
 ### Creating A Branch For Your Issue
+
+Once you have an issue assigned for yourself, it's good practice to make a new branch for that specific issue from the master branch. Give an appropriate name for the branch so people can see what is happening in the branch. An example of a naming format would be ***"part of the project you're working on/what you're doing"***.
+
+An example of the above formatting would be: If you're working an issue to add a API for retrieving marketplace sales, the naming would be like `api/creating-marketplace-sales-retrieval-api` (could be shorter, but nevermind that).
