@@ -14,4 +14,6 @@ The section is divided into the following areas:
 
 **tl;dr Version: The general flow for this should be as follows:**
 
-**Create/Self-Assign and Issue --> Create New Branch For That Issue --> Develop Your Stuffs --> Pull `master` Branch Into Working Branch --> Resolve Merge Conflicts (If Any) --> Create Pull Request --> Update Branch Based On Requested Changes (If Any) --> Merge Into Master Upon Approval**
+** [[Link Text|General-Workflow-Guidelines#Create-Or-Assign-An-Issue]] [Create or Assign an Issue]{./#Create-Or-Assign-an-Issue]} --> Create New Branch For That Issue --> Develop Your Stuffs --> Pull `master` Branch Into Working Branch --> Resolve Merge Conflicts (If Any) --> Create Pull Request --> Update Branch Based On Requested Changes (If Any) --> Merge Into Master Upon Approval**
+
+### Create Or Assign An Issue
