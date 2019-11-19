@@ -5,7 +5,7 @@ This section of the wiki deals with the general workflow guideline practices tha
 ***Note: These are just guidelines, you can work however you like, but I felt some base instructions to fall back on is necessary.***
 
 The section is divided into the following areas:
-* Adding Features (i.e. Making stuff that wasn't there)
+* [[Adding Features|General Workflow Guidelines#Adding Features]] (i.e. Making stuff that wasn't there)
 * Editing Features
 * Bug Fixing
 
