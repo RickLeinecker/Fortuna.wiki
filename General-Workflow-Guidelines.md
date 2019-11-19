@@ -6,7 +6,7 @@ This section of the wiki deals with the general workflow guideline practices tha
 
 The section is divided into the following areas:
 * [[Adding Or Editing Features|General Workflow Guidelines#Adding Or Editing Features]] (i.e. Making stuff that wasn't there)
-* Bug Fixing
+* [[Bug Fixing|General Workflow Guidelines#Bug Fixing]]
 
 ***
 ## Adding Or Editing Features
@@ -69,4 +69,4 @@ After someone has reviewed your pull request, likely they'll have some suggested
 Once your pull request is approved, you can merge the pull request to the `master` branch. Typically have the person who created the pull request merge the pull request, unless you're requested by the creator to merge it in their stead.
 
 ***
-## Editing Features
+## Bug Fixing
