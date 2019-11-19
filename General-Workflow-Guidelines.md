@@ -46,7 +46,7 @@ Ah, the dreaded merge conflict. The reasons these happen are too much to list. T
 In the end, you'll have one of three choices:
 * Use only the edits **in the file you're pulling in** (in our case, the `master` branch version)
 * Use only the edits **from your file** (your file on your branch)
-* Combine both edits from each, if both are necessary.
+* Combine both edits from each, **if both are necessary**.
 
 ### Make Your Pull Request
 
