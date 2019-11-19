@@ -70,3 +70,7 @@ Once your pull request is approved, you can merge the pull request to the `maste
 
 ***
 ## Bug Fixing
+
+Essentially the same steps as above, just with a couple of specific details:
+* When creating an issue, there will be a different board to add the bug-related issues to.
+* When naming a branch, typically use the format `bugfix/work-to-be-done`.
