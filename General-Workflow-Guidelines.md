@@ -22,7 +22,7 @@ Issues should be created for any work to be done. They can be made in the **Issu
 
 You can also create an issue for yourself, but ***make sure there isn't an issue that covers what you're planning to work on already.***
 
-When creating an issue, also include a label for the issue. The labels are already created for everyone's parts.
+When creating an issue, also include a label for the issue. The labels are already created for everyone's parts. After that, include the issue in the Fortuna Development Project to link the issue into the board.
 
 ### Creating A Branch For Your Issue
 
