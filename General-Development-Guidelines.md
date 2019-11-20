@@ -1,6 +1,6 @@
 # General Workflow Guidelines
 
-This section of the wiki deals with the general workflow guideline practices that should be followed while working on the Fortuna Project.
+This section of the wiki deals with the general workflow guideline practices that should be followed while developing on the Fortuna Project.
 
 ***Note: These are just guidelines, you can work however you like, but I felt some base instructions to fall back on is necessary.***
 
