@@ -2,8 +2,8 @@ Welcome to the Fortuna wiki!
 
 Pages currently in progress:
 
-Development Guidelines
+Development Guidelines: Done, probably just needs clarification, pictures, etc.
 
-General GitHub Workflow
+General GitHub Workflow: TBA
 
-Importing Code Styling Guidelines (David)
+Importing Code Styling Guidelines (David): TBA
