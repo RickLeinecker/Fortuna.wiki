@@ -1,3 +1,7 @@
 Welcome to the Fortuna wiki!
 
-Page is currently in progress
+Pages currently in progress:
+
+Development Guidelines
+General GitHub Workflow
+Importing Code Styling Guidelines (David)
