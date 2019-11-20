@@ -1,19 +1,19 @@
-# General Workflow Guidelines
+# General Development Guidelines
 
 This section of the wiki deals with the general workflow guideline practices that should be followed while developing on the Fortuna Project.
 
 ***Note: These are just guidelines, you can work however you like, but I felt some base instructions to fall back on is necessary.***
 
 The section is divided into the following areas:
-* [[Adding Or Editing Features|General Workflow Guidelines#Adding Or Editing Features]] (i.e. Making stuff that wasn't there)
-* [[Bug Fixing|General Workflow Guidelines#Bug Fixing]]
+* [[Adding Or Editing Features|General Development Guidelines#Adding Or Editing Features]] (i.e. Making stuff that wasn't there)
+* [[Bug Fixing|General Development Guidelines#Bug Fixing]]
 
 ***
 ## Adding Or Editing Features
 
 **tl;dr Version: The general flow for this should be as follows:**
 
-[[Create Or Assign An Issue To Yourself|General Workflow Guidelines#Create Or Assign An Issue To Yourself]] --> [[Create New Branch For That Issue|General Workflow Guidelines#Creating A Branch For Your Issue]] --> [[Develop Your Stuffs|General Workflow Guidelines#Developing Your Solution]] --> [[Pull "master" Branch In|General Workflow Guidelines#Pull Master Branch Into Working Branch]] --> [[Resolve Merge Conflicts (If Any)|General Workflow Guidelines#Resolving Merge Conflicts]] --> [[Create Pull Request|General Workflow Guidelines#Make Your Pull Request]] --> [[Update Branch With Requested Changes (If Any)|General Workflow Guidelines#Update Branch With Requested Changes]] --> [[Merge Into Master Upon Approval|General Workflow Guidelines#Merge Into Master Upon Approval]] --> [[Delete Issue Branch|General Workflow Guidelines#Delete Issue Branch]]
+[[Create Or Assign An Issue To Yourself|General Development Guidelines#Create Or Assign An Issue To Yourself]] --> [[Create New Branch For That Issue|General Development Guidelines#Creating A Branch For Your Issue]] --> [[Develop Your Stuffs|General Development Guidelines#Developing Your Solution]] --> [[Pull "master" Branch In|General Workflow Guidelines#Pull Master Branch Into Working Branch]] --> [[Resolve Merge Conflicts (If Any)|General Development Guidelines#Resolving Merge Conflicts]] --> [[Create Pull Request|General Development Guidelines#Make Your Pull Request]] --> [[Update Branch With Requested Changes (If Any)|General Development Guidelines#Update Branch With Requested Changes]] --> [[Merge Into Master Upon Approval|General Development Guidelines#Merge Into Master Upon Approval]] --> [[Delete Issue Branch|General Development Guidelines#Delete Issue Branch]]
 
 ### Create Or Assign An Issue To Yourself
 
