@@ -33,7 +33,7 @@ An example of the above formatting would be: If you're working an issue to add a
 
 Do work. Your way. That's all.
 
-**(Optional, but good to do):** Sometimes the `master` branch might be updated due to others' pull requests merging in while you're working on your issue. So to not be completely behind the progress of the `master` branch, pulling the updated `master` from GitHub into your branch regularly is often a good thing to do, so the files that don't have anything to do with your issue are up to date. Doing this may cause [[merge conflicts|General-Workflow-Guidelines#Resolving-Merge-Conflicts]] that you'll need to solve. Update your branch that is up in GitHub accordingly once everything is fine.
+**(Optional, but good to do):** Sometimes the `master` branch might be updated due to others' pull requests merging in while you're working on your issue. So to not be completely behind the progress of the `master` branch, pulling the updated `master` from GitHub into your branch regularly is often a good thing to do, so the files that don't have anything to do with your issue are up to date. Doing this may cause [[merge conflicts|General Development Guidelines#Resolving Merge Conflicts]] that you'll need to solve. Update your branch that is up in GitHub accordingly once everything is fine.
 
 ### Pull Master Branch Into Working Branch
 
