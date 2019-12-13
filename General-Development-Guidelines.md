@@ -58,7 +58,7 @@ There are a couple of things you should do when making your pull request:
 * A brief description of the implementation. Short, but enough for us to understand.
 * A description of a way to verify that the implementation is working as it should.
 
-After all this is done, you can finalize your pull request by adding any requested reviewers and labels. Then you can submit the pull request. Be sure to communicate out to anyone you want to specifically review the pull request.
+After all this is done, you can finalize your pull request by adding any requested reviewers and labels. After that, include the issue in the Fortuna Development Project to link the issue into the board. Then you can submit the pull request. Be sure to communicate out to anyone you want to specifically review the pull request.
 
 ### Update Branch With Requested Changes
 
