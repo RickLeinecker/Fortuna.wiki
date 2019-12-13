@@ -2,6 +2,8 @@
 
 The majority of the code for this project will be JavaScript. To be able to develop new features more quickly we will impose a standardized formatting system. This will encourage consistency throughout the codebase and allow different members of the team to work on each other’s code more easily.
 
+**Note: Code blocks may look a little weird due to just copy/pasting from the design document.**
+
 ## Whitespace
 To indent new lines, we will use tabs instead of spaces. This applies for if, for, and switch statements. A single tab will be used in a block inside these statements. For example:
 ```javascript
@@ -9,8 +11,6 @@ if (condition) {
 	//inside if statement
 }
 ```
-**Note:** Code blocks from here on may look a little weird due to just copy/pasting from the design document.
-
 The opening and closing brackets of if, else, for, while, and switch statements will be on the same line as the closing parenthesis, separated from the conditional closing parenthesis by a single space (or separated from the ‘else’ keyword in the case of else statements). If-else statements will be formatted like the following:
 ```javascript
 if (condition) {
@@ -72,3 +72,130 @@ export default SomeComponent;
 All flow object types should be ‘exact’ as defined by the flow documentation. In practice, this means that the type definition should be surrounded by the vertical bars when defined. This means that no extra fields are allowed; the fields listed are promised to be provided, and no fields that aren’t listed will ever be provided. 
 
 _Const_ variables created within the logic of an object do not need to be typed if it is clear what they are. If it is not intuitive what it is, it should be specified.
+
+## Class Definitions
+
+Classes will have their parts defined in the following order which is well-defined:
+* Local Variables
+* Constructors
+* Methods
+
+See the following class definition as an example:
+```javascript
+class MyClass {
+	localVar1: number;
+	localVar2: number;
+
+	constructor(x: number) {
+		//super(); if necessary
+		
+		this.localVar1 = x;
+		this.localVar2 = 0;
+        }
+
+        function add(i: number): void {
+	        this.localVar1 += i;
+	        this.localVar2++;
+        }
+
+}
+```
+Final constants that are used throughout a class should be defined outside of the class, so that they do not need to be exported by this class and imported by other classes that don’t need them.
+
+Constructors will never return a pre-defined object; in the real world this is almost never used and equivalently almost never needed when it is used.
+
+## Complex and Multi-Line Statements
+
+All lines should fit within the typical 80-character width. Lines that don’t fit within this width should be separated onto multiple lines. Constructing a complex object or calling a function with multiple arguments should be formatted so that each key: value pair is on its own line, and each argument is on its own line respectively. For example this is a clean way of declaring a style that is long enough that it can’t be inlined:
+```javascript
+const style = {
+	backgroundColor: ‘#ffffaa’,
+	height: ‘500px’,
+	justifyContent: ‘center’,
+	width: ‘100%’
+}
+```
+Similarly, complex export statements (usually for exporting many constants) should contain the leading curly brace on the same line as the export statement, and then each value being exported on its own line. For example:
+```javascript
+export {
+	CENTER_WIDTH, 
+	RAMP_WIDTH, 
+	VPADDING, 
+	EMPTY_STATEMENT_HEIGHT, 
+	SET_VARIABLE_SET_WIDTH, 
+	SET_VARIABLE_TO_WIDTH,
+	FOR_BLOCK_FOR_WIDTH,
+	FOR_BLOCK_SEMICOLON_WIDTH
+};
+```
+
+## Imports and Exports
+
+To avoid a massive amount of JavaScript being in the same file, classes should be refactored into their own file when reasonably possible. This especially includes react components, which should be in their own file in all cases.
+
+In a file containing a single class, export the class as the default class. As an example:
+```javascript
+class MyComponent {
+	//class definition
+}
+
+export default MyClass;
+```
+In the vast majority of cases, this is all that needs to be exported. The second most common use of exporting is when exporting a helper function (the advantages of which are described below). In this case, simply export the function instead of the class. Finally, certain classes might need to export several constants, in which case they can simply be exported with the export keyword. export and export default should be used in favor of module.exports = .
+
+To import, use the import keyword and specify the path to the file you wish to import. For example:
+```javascript
+import Vec from './Vec.js';
+```
+_import_ should be used in favor of require(). The name of the class or helper method imported should match the name of the file. A class in Vec.js should be imported as Vec. A helper function exported as default in myHelperFunction should be imported as myHelperFunction.
+
+## Naming Conventions
+
+We will follow the following commonly accepted naming conventions:
+* Variables and functions should have names assigned in lowerCamelCase. 
+* Classes should have names assigned in UpperCamelCase.
+* The name of a file should match the name of its default export. 
+    * The implication of this is that the name of the default export should be specific enough that it isn’t going to result in name collisions in the project. 
+* Global constants should be in UPPER_UNDERSCORE_CASE. These are only  for constants for which the value is known before runtime, not for anything declared as a const in a method (which could have different values if this method were run at different times), for example.
+
+By using the same name for a class being exported, the name of the file, and what that class is imported as somewhere else, it is very easy to find all usages of some method or class.
+
+Enum values should be in UPPER_UNDERSCORE_CASE as they are pretty much constants that are known before runtime.
+
+## Using React Features
+
+The most common React methods that will be needed, listed roughly in order of their usefulness are:
+* render()
+* componentDidMount()
+* componentDidUpdate()
+* setState()
+
+Information on these lifecycle methods is available in the [React Documentation](https://reactjs.org/docs/react-component.html#the-component-lifecycle).
+
+In addition, the state and prop types of every react component will be specified after the extends statement. React components with no state or props should be declared as follows:
+```javascript
+class BasicComponent extends React.Component<{||}> {
+	//class definition
+}
+```
+This specifies that the component will have a strictly-empty set of props, and no state.
+
+## For Each Loops
+
+In JavaScript, it can be dangerous to iterate over all the properties of an object. Because of this, for each loops should only be used to iterate over objects such as arrays, or strings. Specifically, the following is bad practice:
+```javascript
+const myObject = getObject();
+
+for (key in myObject) {
+	//do something with key
+}
+```
+Whereas iterating over an array with a for… of loop is okay:
+```javascript
+const myArray: Array<string> = [‘A’, ‘BCD’, ‘EFG’];
+
+for (myString: string of myArray) {
+	//do something with myString
+}
+```
+![Vulnerable For-In loop](https://drive.google.com/open?id=1KscpmTbbp0lLWckBXWEixHMyv5MIXME7)
