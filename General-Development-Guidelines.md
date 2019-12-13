@@ -28,12 +28,11 @@ When creating an issue, also include a label for the issue. The labels are alrea
 Once you have an issue assigned for yourself, it's good practice to make a new branch for that specific issue from the master branch. Give an appropriate name for the branch so people can see what is happening in the branch. An example of a naming format would be ***"part of the project you're working on/what you're doing"***.
 
 Examples of the above formatting would be as follows:
-```
-For API work: api/api-task-to-do
-For DB work: db/db-task-to-do
-For Casus work: casus/casus-work-to-do
-For Front-end work: front-end/front-end-work-to-do
-```
+
+* **For API work:** `api/api-task-to-do`
+* **For DB work:** `db/db-task-to-do`
+* **For Casus work:** `casus/casus-work-to-do`
+* **For Front-end work:** `front-end/front-end-work-to-do`
 
 ### Developing Your Solution
 
