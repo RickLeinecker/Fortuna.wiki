@@ -6,4 +6,4 @@ Pages currently in progress:
 
 [[General GitHub Workflow (Emil):|General GitHub How-To's]] TBA
 
-[[Importing Code Styling Guidelines (David):|Code Styling Guidelines]] TBA
+[[Importing Code Styling Guidelines (David):|Code Styling Guidelines]] Done
