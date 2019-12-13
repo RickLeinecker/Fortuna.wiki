@@ -198,4 +198,22 @@ for (myString: string of myArray) {
 	//do something with myString
 }
 ```
-![Vulnerable For-In loop](https://drive.google.com/open?id=1KscpmTbbp0lLWckBXWEixHMyv5MIXME7)
+![vulnforinloop](https://user-images.githubusercontent.com/24559442/70787578-fd2cf480-1d5c-11ea-904a-9e7e3eb1b549.png)
+
+Why is this the case? For-in loops will iterate over every property in the object, but also in the object’s prototype. There is nothing stopping someone from unintentionally (or perhaps intentionally in a misguided way) modifying the prototype Object. This could result in all your for-in loops having values you don’t expect because some unrelated code somewhere ran that modified Object. The picture above is a demo showcasing how problematic this could be. In addition, note that for-of loops are still safe to use because they do not have this vulnerability.
+
+## Helper Methods vs. Utility Classes
+
+Many times there will be some design logic that needs to be used by multiple classes across different files. Of course, repeated code that does the same thing should be avoided whenever possible. There are a few ways of handling this:
+* The first place this is needed extracts the logic into its own function. This function can be exported as from the original class.
+    * This approach has several obvious flaws, the most striking of which is that the function that is being exported usually has very little to do with the class that is exporting it, so it doesn’t make sense as a good place to put that code.
+* The shared logic is extracted into a Utility Class that has functions for getting certain data or performing certain actions. This utility class holds many of the related functions
+    * This does a much nicer job of compartmentalizing the shared code, but has the disadvantage that this utility class winds up being a massive dependency in practice. Each of these (often unrelated methods) have their own dependencies. When one component needs a single one of the utility methods, it has no choice but to include the entire file. This includes a bunch of code that shouldn’t be required by it, and also all of the code that code depends on, et cetera.
+* The shared logic is put into its own helper function which is exported from its own file.
+    * This is the approach we will be using, since it handles the flaws of both other approaches very well. The only potential downside of this approach is that you wind up with a lot of different files that you have to shuffle through if you have really complicated logic.
+
+Helper methods should be in a single file of their own and exported as the default export for that file.
+
+## Var vs. Let vs. Const
+
+The **_var_** keyword should never be used for anything; it is unintuitive for variables to be block-scoped and weird things happen when variables are hoisted to the top of a function. If a variable really needs to be chanced, it can be block-scoped with **_let_**. If the variable is a temporary placeholder for some value, it should be stored in a **_const_** variable, so that the author can be confident that it won’t get changed by accident somewhere, making code much easier to debug.
