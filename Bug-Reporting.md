@@ -11,7 +11,7 @@ This section of the wiki deals with reporting bugs that may occur on Fortuna dur
 
 A short version of the steps would be: 
 
-Open Bug Report --> Add Report Details --> Assign a Member to Issue (optional) --> Add Tags --> Add To Bug Board --> Add To Milestone --> Save Bug Report
+Open Bug Report --> Add Report Details --> Assign a Member to Issue (optional) --> Add Tags --> Add To Dev Board --> Add To Milestone --> Save Bug Report
 
 ### Open the Bug Report Template
 
