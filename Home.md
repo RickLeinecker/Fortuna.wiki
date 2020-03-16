@@ -6,7 +6,7 @@ Pages currently in progress:
 
 - [[Importing Code Styling Guidelines (David):|Code Styling Guidelines]] Done
 
-- [[Bug Reporting:|Bug Reporting]] In progress
+- [[Bug Reporting:|Bug Reporting]] Done, just needs optional linking for tl;dr steps, pictures, etc.
 
 - TODO: Deployment/Setting Up Production Environment
 
