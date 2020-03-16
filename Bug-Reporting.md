@@ -38,4 +38,12 @@ Add the relevant tags for the bug (for front-end, database, etc). Note the `bug`
 
 ### Add Bug Report to Development Project Board.
 
-Add the Bug Report to the Development Project Board. The Bug Report automatically is placed in the **To Do** status.
+Add the Bug Report to the Development Project Board. The Bug Report automatically is placed in the **To Do** status. You will have to manually set it to **In Progress** manually when it is being worked on.
+
+### Add Respective Milestone to Bug Report
+
+Add the respective milestone to the current Bug Report. The Milestone selection is located below the Project Board selection.
+
+### Save Bug Report
+
+When the everything is to your liking, save the Bug Report using the **Submit New Issue** button.
