@@ -1,5 +1,3 @@
-# Coding Standards
-
 The majority of the code for this project will be JavaScript. To be able to develop new features more quickly we will impose a standardized formatting system. This will encourage consistency throughout the codebase and allow different members of the team to work on each other’s code more easily.
 
 **Note: Code blocks may look a little weird due to just copy/pasting from the design document.**
