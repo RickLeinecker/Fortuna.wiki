@@ -1,3 +1,5 @@
+# Introduction
+
 Welcome!
 
 This section of the wiki deals with setting up the Fortuna project on a server for you to host on and access on the Internet. As of writing this wiki, currently v1.0 is being hosted on a **Digital Ocean droplet using using Ubuntu Linux v18.04**, so this guide is going to be more tailored towards setting up a new droplet and hosting it there. However, I feel that the more general sections will still be useful for everyone.
@@ -14,7 +16,7 @@ This page will be divided into the following sections:
 
 
 
-## Initial Server Setup
+# Initial Server Setup
 
 Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
 
@@ -31,3 +33,102 @@ Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
       * **Windows Subsystem for Linux (WSL):** General installation instructions [here](https://wsl-guide.kennethreitz.org/en/latest/installation.html). I'll put a tailored set of instructions in the [[Development Environment Setup|Setting Up Your Development Environment]] page of the wiki. Assuming it's installed, search `bash` or type `bash` on the command prompt.
       * **Git for Windows:** Git for Windows provides a small bash environment tailored for Git, which you can use for some Linux processes like SSH.
       * **PuTTY:** An open-source SSH client for Windows. General guide for it is [here](https://www.digitalocean.com/docs/droplets/how-to/connect-with-ssh/putty/).
+
+## Logging In As `root`
+
+**Note:** From here on out, I'll be typing commands in the form `$ COMMAND`, all you'll need to do is type out `COMMAND`. `$` is there to just represent the terminal.  
+
+To log onto the server, you need to have the **server's IP address**. Depending on if you're logging on for the first time, you'll also need the **initial root password** or **the one you updated it to**.
+
+If you are not already connected to the server, using your console environment (depending on OS), use the following command (substitute `SERVER_IP` with your server's IP address):
+```
+$ ssh root@SERVER_IP
+```
+
+If a warning appears about host authenticity appears, just accept it. The connection will then ask for your password for the `root` account. Use that to login. If this is the first time you're logging into the server (i.e. maybe using the initial `root` password from the email) you may be prompted to change the `root` password.
+
+## Create a New User
+
+The first thing we should do now is make a non-root user to use for any future logins. It's not that using `root` directly is bad, it's just that with it's unrestricted nature, you might do something unintentionally while configuring the server that might break the droplet. Don't worry, we'll give it all the necessary `root` powers to do things that might need any escalated privileges.
+
+This guide will use the account named `derp`, but you can use whatever you want. So create you new user like this:
+```
+$ adduser derp
+```
+
+You will be prompted with a few questions, like setting it's password and whatnot. Fill out any additional information as you please, but really the most important thing is setting a strong password for it.
+
+## Endowing the New User With `root` Powers
+
+Now that you have your `derp` user, you might need to do some tasks that require escalated privileges. So to enable your user to do so, we will set up `derp` as a "superuser". To do so, we will add `derp` to the **sudo** group. This will allow `derp` to use the `sudo` command before any command that requires superuser privileges.
+
+As the `root` user, use the following command to bless `derp` with the powers of Greysku- I mean, `root`:
+```
+$ usermod -aG sudo derp
+```
+
+**Note:** From this point on, until the sections where I explicitly say you're logged in as `derp`, I'll be writing commands assuming you're still on `root`. If you already logged on `derp`, you can run them by just placing `sudo` before the commands.
+
+## Setting Up a Basic Firewall
+
+Ubuntu 18.04 servers use `ufw` to set up a firewall so that only certain connections are allowed in and out.
+
+You can see what applications are available to be registered to the firewall by typing:
+```
+$ ufw app list
+```
+
+Starting out you'll get likely get this result:
+```
+Available applications:
+  OpenSSH
+```
+
+So we need to allow OpenSSH on the firewall to allow any SSH connections in the future after enabling the firewall. Do this by typing:
+```
+$ ufw allow OpenSSH
+```
+
+Lastly, enable the firewall by typing:
+```
+$ ufw enable
+```
+If there are any prompts asking for confirmation, confirm them.
+
+You can see that OpenSSH is allowed on the firewall by typing:
+```
+$ ufw status
+```
+
+And you'll get something similar to this:
+```
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere
+OpenSSH (v6)               ALLOW       Anywhere (v6)
+```
+Alright! Now time to attempt to SSH as `derp`!
+
+## SSH To The Server As Your New User
+
+This should be familiar at this point (if not, shame on you 😞). Open up a new terminal and attempt to SSH to the server as `derp`:
+```
+$ ssh derp@SERVER_IP
+```
+
+If you make the initial connection, you should be prompted with your password. Enter that and you should be logged in. Remember if you run a `COMMAND` that requires superuser privileges you type `sudo` before it like this:
+```
+$ sudo COMMAND
+```
+
+With this, you shouldn't need to be logged in as `root` to do any more things, and you can do them as `derp`. Close the terminal where you're logged in as `root`, and continue on as `derp` unless specified otherwise. Keep a strong password for `root` in handy just in case anything bad happens to `derp`.
+
+## (Optional): Set Up Login To New User Using SSH Authentication
+
+This is optional as you can continue on this guide with a password login, but a recommendation that I would put out is to setup your SSH connection with the `derp` account using SSH authentication. It's just an extra layer of security so that even if your `derp` password is leaked, the server will still restrict SSH connections to the `derp` account. 
+
+As this process is an optional step, I'll just link a general guide to it [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804).
+
+### With that, you have completed the initial server set up! Praise the Sun! \O/
