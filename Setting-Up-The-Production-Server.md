@@ -14,8 +14,6 @@ This section of the wiki deals with setting up the Fortuna project on a server f
 
 This page will be divided into the following sections:
 
-
-
 # Initial Server Setup
 
 Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
@@ -24,6 +22,7 @@ Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
 * You should have already have the Digital Ocean droplet created (typically done together with your sponsor).
   * I recommend having the initial `root` password sent via email then changing it to something good upon initial login. We will be creating a non-root account and setting up the password/SSH key authentication for that account later in this guide. 
 * Have your **server's IP address** (given to you on your droplet creation).
+* A domain name that redirects to your server's IP address.
 * Have the `root` password you replace the initial `root` password (see first bullet) with.
 * **A way to SSH into your server.**
   * This really depends on the environment you're developing on. So typically you'll use a console environment to do this. Off the top of my head you can use the following based on your Operating System:
@@ -40,10 +39,11 @@ Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
 
 To log onto the server, you need to have the **server's IP address**. Depending on if you're logging on for the first time, you'll also need the **initial root password** or **the one you updated it to**.
 
-If you are not already connected to the server, using your console environment (depending on OS), use the following command (substitute `SERVER_IP` with your server's IP address):
+If you are not already connected to the server, using your console environment (depending on OS), use the following command:
 ```
-$ ssh root@SERVER_IP
+$ ssh root@SERVER_IP_OR_DOMAIN_NAME
 ```
+Replace `SERVER_IP_OR_DOMAIN_NAME` with your server's IP address, or if you have a domain name (e.g. domain.com) that redirects to your server's IP address, you can use that instead.
 
 If a warning appears about host authenticity appears, just accept it. The connection will then ask for your password for the `root` account. Use that to login. If this is the first time you're logging into the server (i.e. maybe using the initial `root` password from the email) you may be prompted to change the `root` password.
 
@@ -115,7 +115,7 @@ Alright! Now time to attempt to SSH as `derp`!
 
 This should be familiar at this point (if not, shame on you 😞). Open up a new terminal and attempt to SSH to the server as `derp`:
 ```
-$ ssh derp@SERVER_IP
+$ ssh derp@SERVER_IP_OR_DOMAIN_NAME
 ```
 
 If you make the initial connection, you should be prompted with your password. Enter that and you should be logged in. Remember if you run a `COMMAND` that requires superuser privileges you type `sudo` before it like this:
@@ -131,7 +131,7 @@ This is optional as you can continue on this guide with a password login, but a 
 
 As this process is an optional step, I'll just link a general guide to it [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804).
 
-### With that, you have completed the initial server set up! Praise the Sun! \O/
+_**With that, you have completed the initial server set up! Praise the Sun!**_ **\O/**
 
 # Setting Up Production Environment
 
@@ -218,6 +218,11 @@ $ mongo
 ```
 Press `CTRL+C` to exit the shell.
 
+### Troubleshooting
+You may or may not run into issues like these when initially using or trying to see the status of MongoDB. I'll link the two I ran into initially here:
+* [Failed to unlink socket file](https://mkyong.com/mongodb/mongodb-failed-to-unlink-socket-file-tmpmongodb-27017/) 
+* [No `/data/db` folder](https://stackoverflow.com/questions/7948789/mongod-complains-that-there-is-no-data-db-folder)
+
 ## Installing Node.js
 
 Instructions here are simplified from the ones [here](https://github.com/nodesource/distributions/blob/master/README.md) in the NodeSource Node.js repository. This installation contains both the Node.js execution environment as well as the Node Package Manager (NPM), so you don't need to install them separately.
@@ -252,4 +257,310 @@ If `node` didn't work, try `nodejs`, forgot which one to use. 🤷
 $ npm -v
 ```
 
-### With that the general production environment is set up! Huzzah!!!! 🍻 
+_**With that the general production environment is set up! Huzzah!!!!**_ 🍻 
+
+# Building Fortuna On the Server
+
+Now that the supporting environment has been laid out, it's time to bring the repository to the server!
+
+## Bring the Fortuna Repository Onto the Server
+
+When logged in as `derp` and in your `/home/derp` directory, you can bring the repository in one of two ways:
+
+Via HTTPS (Requires GitHub credentials when prompted):
+```
+$ git clone https://github.com/RickLeinecker/Fortuna.git
+```
+Via SSH (Requires some configuration. Github Help page [here](https://help.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh).):
+```
+$ git clone git@github.com:RickLeinecker/Fortuna.git
+```
+
+Navigate into the `Fortuna/` directory and confirm all the items are present like in the repository:
+```
+$ cd Fortuna
+```
+
+## Upload Environment Variable Settings Into Server
+
+As you know, we store important environment variables in a `.env` file that is only accessible by direct contributors to the project. It's time to upload that file from your computer to the `Fortuna/` directory in the server.
+
+Open a new console environment (like one you would use to SSH to the server) and run the following command:
+```
+$ scp -r /path/to/.env derp@SERVER_IP_OR_DOMAIN_NAME:/home/derp/Fortuna
+```
+`/path/to/.env` is the file path to wherever your `.env` file is on your computer.
+
+Once you send the file over, confirm that the file is in the `Fortuna/` directory on the other console that's logged onto `derp` and in the `/home/derp/Fortuna` directory:
+```
+$ ls -alF
+```
+Close the console you used to `scp` the file if you see it's on the server.
+
+## Build Fortuna and Test the Express Server and MongoDB Connection
+
+While in the `Fortuna/` directory, install the NPM packages:
+```
+$ npm i
+```
+
+Afterwards, build the project:
+```
+$ npm run build
+```
+
+Then build the compacted version of the front-end:
+```
+$ npm run deploy
+```
+
+Test if the Express server runs and a MongoDB connection is established.
+```
+$ node lib/backend/server.js
+```
+Press `CTRL+C` when you confirm it's running and connected.
+
+_**Woooooo Fortuna is built and runs! We're almost there!!!**_
+
+# Serving Fortuna
+
+Now that Fortuna is built and the back-end is connecting and running correctly, it's time to configure the server to serve Fortuna as a fully fledged website!
+
+## Installing the Nginx Reverse Proxy
+
+Fortuna uses Nginx as a reverse proxy when hosting. It serves as that extra layer of obfuscation so that externally you don't know exactly where the front-end and back-end are being accessed. These installation instructions are a simplified version of the ones [here](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-18-04).
+
+Update the local package index and install Nginx. Note the separate `$` mean do these as separate command entries.
+```
+$ sudo apt update
+$ sudo apt install nginx
+```
+
+When you install Nginx, you can see new firewall profiles are available when look at the list again:
+```
+$ sudo ufw app list
+```
+You then see:
+```
+Available applications:
+  Nginx Full
+  Nginx HTTP
+  Nginx HTTPS
+  OpenSSH
+```
+
+Adjust the firewall to initially accept HTTP traffic:
+```
+$ sudo ufw allow 'Nginx HTTP'
+```
+
+If you check the status of `ufw`:
+```
+$ sudo ufw status
+```
+You'll see it's applied:
+```
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere                  
+Nginx HTTP                 ALLOW       Anywhere                  
+OpenSSH (v6)               ALLOW       Anywhere (v6)             
+Nginx HTTP (v6)            ALLOW       Anywhere (v6)
+```
+
+Confirm Nginx is running:
+```
+$ sudo systemctl status nginx
+```
+You should see something like this:
+```
+● nginx.service - A high performance web server and a reverse proxy server
+   Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+   Active: active (running) since Fri 2018-04-20 16:08:19 UTC; 3 days ago
+     Docs: man:nginx(8)
+ Main PID: 2369 (nginx)
+    Tasks: 2 (limit: 1153)
+   CGroup: /system.slice/nginx.service
+           ├─2369 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+           └─2380 nginx: worker process
+```
+
+Now if you go to this URL in a browser:
+```
+http://SERVER_IP
+```
+You should see the default Nginx landing page
+![Nginx Landing Page](https://cdn.wp.nginx.com/wp-content/uploads/2014/01/welcome-screen-e1450116630667.png)
+
+### Set Up Server Block
+
+Now we set up a server block for our domain. You should have a domain name that redirects to the server's IP at this point. The steps here will be using a fake domain called `derp.com`, so be sure to replace these instances with the domain name you are using.
+
+First make a directory for `derp.com` as follows:
+```
+$ sudo mkdir -p /var/www/derp.com/html
+```
+
+Next assign ownership of the directory with the `$USER` environment variable:
+```
+$ sudo chown -R $USER:$USER /var/www/derp.com/html
+```
+
+Create a sample `index.html` page using `nano` or your desired console editor.
+```
+$ nano /var/www/derp.com/html/index.html
+```
+
+Add the following sample code into this file:
+```html
+<html>
+    <head>
+        <title>Welcome to derp.com!</title>
+    </head>
+    <body>
+        <h1>Success!  The derp.com server block is working!</h1>
+    </body>
+</html>
+```
+Save and close the file when you are finished.
+
+Create a new configuration file for the domain:
+```
+$ sudo nano /etc/nginx/sites-available/derp.com
+```
+
+Paste the following configuration block. It's similar to the default one:
+```
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+
+        root /var/www/derp.com/html;
+        index index.html index.htm index.nginx-debian.html;
+
+        server_name derp.com www.derp.com;
+
+        location / {
+                try_files $uri $uri/ =404;
+        }
+}
+```
+Be sure you've been updating all the `derp.com`s with your domain name.
+
+With the `default_server` settings in the config file, our server block will interfere with the default one. Therefore, delete the current default symbolic link:
+```
+$ sudo rm /etc/nginx/sites-enabled/default
+```
+
+Now enable our configuration by making a link to `sites-enabled`:
+```
+$ sudo ln -s /etc/nginx/sites-available/derp.com /etc/nginx/sites-enabled/
+```
+
+To avoid a possible hash bucket memory problem, go this file:
+```
+$ sudo nano /etc/nginx/nginx.conf
+```
+And remove the `#` from this line:
+```
+...
+http {
+    ...
+    server_names_hash_bucket_size 64;
+    ...
+}
+...
+```
+Save and close the file when you are finished.
+
+Next, test to see if there are any errors in any Nginx config files:
+```
+$ sudo nginx -t
+```
+Fix any files that cause any errors.
+
+Lastly, restart Nginx:
+```
+$ sudo systemctl restart nginx
+```
+
+Now when you go to:
+```
+http://derp.com
+```
+You'll see the HTML from the file you made earlier.
+
+### Secure Nginx with Let's Encrypt SSL Certificate
+
+This will enable us to encrypt our traffic with HTTPS and have that nice 🔒 or Verified indication for our site in browsers. Instructions are simplified from [here](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-18-04). Certbot will give our site our first certificate and automatically renew it when needed.
+
+Add the repository for Certbot:
+```
+$ sudo add-apt-repository ppa:certbot/certbot
+```
+Accept any confirmations that come up.
+
+Install Certbot's Nginx package:
+```
+$ sudo apt install python-certbot-nginx
+```
+
+Ensure the server block file for `derp.com` has the right server_name's:
+```
+$ sudo nano /etc/nginx/sites-available/derp.com
+```
+Check the `server_name` field for `derp.com` and `www.derp.com`.
+
+Now, update the firewall to allow HTTPS traffic. We have to remove the the rule for HTTP traffic and add the new rule:
+```
+$ sudo ufw allow 'Nginx Full'
+$ sudo ufw delete 'Nginx HTTP'
+```
+
+When you check the status:
+```
+$ sudo ufw status
+```
+It should look like this now:
+```
+Status: active
+
+To                         Action      From
+--                         ------      ----
+OpenSSH                    ALLOW       Anywhere
+Nginx Full                 ALLOW       Anywhere
+OpenSSH (v6)               ALLOW       Anywhere (v6)
+Nginx Full (v6)            ALLOW       Anywhere (v6)
+```
+
+Now it's time to get our certificate! Use Certbot with its Nginx plugin for all names we want to certificate to be valid for. In this case they are `derp.com` and `www.derp.com`:
+```
+$ sudo certbot --nginx -d derp.com -d www.derp.com
+```
+If this is the first time you're running `certbot`, you'll be asked to enter an email address and agree to the TOS. After `certbot` runs some challenges to confirm that you are who you are, you will be asked to configure your HTTPS settings:
+```
+Please choose whether or not to redirect HTTP traffic to HTTPS, removing HTTP access.
+-------------------------------------------------------------------------------
+1: No redirect - Make no further changes to the webserver configuration.
+2: Redirect - Make all requests redirect to secure HTTPS access. Choose this for
+new sites, or if you're confident your site works on HTTPS. You can undo this
+change by editing your web server's configuration.
+-------------------------------------------------------------------------------
+Select the appropriate number [1-2] then [enter] (press 'c' to cancel):
+```
+Choose `2` to redirect all traffic to HTTPS and Press `ENTER`.
+
+Your certificates will then be downloaded, installed, and loaded. You can try to reload your website now at:
+```
+https://derp.com OR
+https://www.derp.com
+```
+And you should run into the HTML that you made earlier. You'll also should see the beautiful, pristine 🔒 signifying a secure website. 😭
+
+Lastly, we need to check if the auto renewal of certbot works:
+```
+sudo certbot renew --dry-run
+```
+Confirm it completes successfully.
