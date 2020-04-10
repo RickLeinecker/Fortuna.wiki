@@ -783,3 +783,17 @@ www.derp.com
 That you can see the served Fortuna front-end and you can interact with the site.
 
 _**If you're able to: Congratulations! You've successfully set up the server and deployed Fortuna!**_
+
+# Maintenence
+
+This section just has a couple of things that I've included/or wanted to include when it comes to maintaining the server.
+
+## Automatic Updates
+
+With v1.0 on the droplet, currently there is automatic updates for the server that happen on a daily basis. The guide I followed for that is [here](https://libre-software.net/ubuntu-automatic-updates/).
+
+## General Repository Updates
+
+Something that I regret is not being able to include some automated update of the repository on the server. I've looked into it and it seems pretty straightforward. So I'm sure it's possible.
+
+I was going to do something similar to [this](https://medium.com/better-programming/how-to-automatically-deploy-from-github-to-server-using-webhook-79f837dcc4f4), but as it's nearing the end of the semester it wouldn't really be important to do.
