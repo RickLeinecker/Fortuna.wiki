@@ -187,7 +187,7 @@ Then install MongoDB with this command. the `-y` tag skips asking for your confi
 $ sudo apt install -y mongodb-org
 ```
 
-After MongoDB is installed, you can start the `mongod` process (yeah I know not mongodb, go figure):
+After MongoDB is installed, you can start the `mongod` process (yeah I know not `mongodb`, go figure):
 ```
 $ sudo systemctl start mongod
 ```
