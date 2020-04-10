@@ -554,13 +554,228 @@ Choose `2` to redirect all traffic to HTTPS and Press `ENTER`.
 
 Your certificates will then be downloaded, installed, and loaded. You can try to reload your website now at:
 ```
-https://derp.com OR
+https://derp.com 
+OR
 https://www.derp.com
 ```
 And you should run into the HTML that you made earlier. You'll also should see the beautiful, pristine 🔒 signifying a secure website. 😭
 
-Lastly, we need to check if the auto renewal of certbot works:
+Lastly, we need to check if the auto renewal of `certbot` works:
 ```
 sudo certbot renew --dry-run
 ```
 Confirm it completes successfully.
+
+## Serving Fortuna Through the Nginx Reverse Proxy
+
+So now that we have the reverse proxy set up, for what it's worth, technically there is a wall between Fortuna and the dark, dank meme that is the Internet. So now in order to have us interact with it, we have to have Fortuna interact with Nginx and it'll interact with the Internet in Fortuna's stead.
+
+So to do this, we need the help of two more NPM packages, which will be installed globally:
+* serve
+* pm2
+
+`pm2` is a process manager for Node.js processes that make it easy for them to be enabled on startup, while `serve` works hand in hand with the compact build made by `npm run deploy` so that the front-end is served. 
+
+So what will happen is that running `/home/derp/Fortuna/lib/backend/server.js` and `serve -s /home/derp/Fortuna/build` will be packed into a `pm2` process that is then enabled on startup with `systemctl`. Then we'll need to do a final edit to the Nginx server block to enable the `pm2` process to interact with the Internet. 
+
+Let's get started!
+
+Install the `pm2`and `serve` NPM packages globally:
+```
+$ sudo npm i -g pm2
+$ sudo npm i -g serve
+```
+You may be asked for your password for `derp`, as this is an escalated command.
+
+**Note:** I forgot if the `pm2` commands required `sudo`, so if they do, you know what to do.
+
+If you aren't in the `Fortuna` directory, go to it now:
+```
+$ cd ~/Fortuna
+```
+
+Lets first use `pm2 start` to run `server.js` in the background.
+```
+$ pm2 start lib/backend/server.js
+```
+This adds the Express application to the PM2 process list and it will look similar to this:
+```
+[PM2] Spawning PM2 daemon with pm2_home=/home/derp/.pm2
+[PM2] PM2 Successfully daemonized
+[PM2] Starting /home/derp/Fortuna/lib/backend/server.js in fork_mode (1 instance)
+[PM2] Done.
+┌──────────┬────┬──────┬──────┬────────┬─────────┬────────┬─────┬───────────┬───────┬──────────┐
+│ App name │ id │ mode │ pid  │ status │ restart │ uptime │ cpu │ mem       │ user  │ watching │
+├──────────┼────┼──────┼──────┼────────┼─────────┼────────┼─────┼───────────┼───────┼──────────┤
+│ server   │ 0  │ fork │ 1338 │ online │ 0       │ 0s     │ 0%  │ 23.0 MB   │ derp  │ disabled │
+└──────────┴────┴──────┴──────┴────────┴─────────┴────────┴─────┴───────────┴───────┴──────────┘
+ Use `pm2 show <id|name>` to get more details about an app
+```
+
+Now we add our compact React front-end in the `build/` directory that we made **_centuries ago_**:
+```
+$ pm2 serve -s build/
+```
+This will be added below the server listing as a second process.
+
+Applications running under PM2 will be restarted automatically if it crashes or is killed. However it would be nice if this group of processes can start on a reboot. We can do this by using:
+```
+$ pm2 startup systemd
+```
+
+You'll get something similar to this (copied this from an example):
+```
+[PM2] Init System found: systemd
+[PM2] To setup the Startup Script, copy/paste the following command:
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u sammy --hp /home/sammy
+```
+What you'll need to do is take that last line with the `sudo` and run that line. It'll look different in your case. This creates a process that you can reference in `systemctl` called `pm2-derp`, where `derp` is instead your user's name.
+
+Lastly, save the PM2 process list and the environments with it:
+```
+$ pm2 save
+```
+
+You have now created a systemd unit that runs a `pm2` instance for your user on boot. This `pm2` instance then runs `/home/derp/Fortuna/lib/backend/server.js` and `serve -s /home/derp/Fortuna/build/`.
+
+Ensure that the process is enabled to start on its own on reboot:
+```
+$ sudo systemctl enable pm2-derp
+```
+Also ensure that it's running correctly:
+```
+$ sudo systemctl status pm2-derp
+```
+Confirm it's running without errors.
+
+The last thing we need to do is configure the Nginx server block to use the `pm2` processes. Go to the server block file:
+```
+$ sudo nano /etc/nginx/sites-available/derp.com
+```
+Your file will look similar to below, but it got changed a bit due to implementing `certbot`, but the general structure is the same:
+```
+server {
+        root /var/www/derp.com/html;
+
+        index index.html index.htm index.nginx-debian.html;
+
+        server_name derp.com www.fortunacombat.com;
+
+        location / {
+                try_files $uri $uri/ =404;
+        }
+
+    listen [::]:443 ssl ipv6only=on; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/fortunacombat.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/fortunacombat.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+}
+
+server {
+    if ($host = www.derp.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = derp.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+        listen 80 default_server;
+        listen [::]:80 default_server;
+
+        server_name derp.com www.derp.com;
+    return 404; # managed by Certbot
+}
+```
+You'll have to add to the file. I'll explain the things you add:
+```
+upstream react_upstream {
+        server 127.0.0.1:5000;
+        keepalive 64;
+}
+```
+This defines the place where the `server` PM2 process is serving the compact React front-end.
+```
+        location / {
+                # try_files $uri $uri/ =404;
+                proxy_pass http://react_upstream/;
+        }
+
+        location /api {
+                proxy_pass: http://localhost:API_PORT
+        }
+```
+Here we comment out the `try_files` line so it doesn't try to send the HTML we made **_even more centuries ago_** as a response to going to our domain on the browser. We replace this with a `proxy_pass` that goes to the `react_upstream` which is serving the React front-end. We also add another `location` for anything that hits `derp.com/api` to get forwarded to `localhost:API_PORT`. `API_PORT` in this case is the number version of the similarly named environment variable in the `.env` file.
+
+As a result the whole file with edits should look like this or similar: 
+```
+upstream react_upstream {
+        server 127.0.0.1:5000;
+        keepalive 64;
+}
+server {
+        root /var/www/derp.com/html;
+
+        index index.html index.htm index.nginx-debian.html;
+
+        server_name derp.com www.fortunacombat.com;
+
+        location / {
+                # try_files $uri $uri/ =404;
+                proxy_pass http://react_upstream/;
+        }
+
+        location /api {
+                proxy_pass: http://localhost:API_PORT
+        }
+
+    listen [::]:443 ssl ipv6only=on; # managed by Certbot
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/fortunacombat.com/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/fortunacombat.com/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+}
+
+server {
+    if ($host = www.derp.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    if ($host = derp.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+        listen 80 default_server;
+        listen [::]:80 default_server;
+
+        server_name derp.com www.derp.com;
+    return 404; # managed by Certbot
+}
+```
+Save the file then exit `nano`.
+
+Check if any configurations have errors:
+```
+$ sudo nginx -t
+```
+Confirm that it passes.
+
+Lastly, reload the `nginx` service:
+```
+$ sudo systemctl reload nginx
+```
+
+Now, confirm when you go to either:
+```
+derp.com
+OR
+www.derp.com
+```
+That you can see the served Fortuna front-end and you can interact with the site.
+
+_**If you're able to: Congratulations! You've successfully set up the server and deployed Fortuna!**_
