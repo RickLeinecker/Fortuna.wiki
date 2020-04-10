@@ -17,6 +17,7 @@ This page will be divided into the following sections:
 * [[Setting Up Production Environment|Setting Up The Production Server#Setting Up Production Environment]]
 * [[Building Fortuna On The Server|Setting Up The Production Server#Building Fortuna On the Server]]
 * [[Serving Fortuna|Setting Up The Production Server#Serving Fortuna]]
+* [[Maintenance|Setting Up The Production Server#Maintenance]]
 
 # Initial Server Setup
 
