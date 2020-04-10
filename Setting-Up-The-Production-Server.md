@@ -2,7 +2,7 @@
 
 Welcome!
 
-This section of the wiki deals with setting up the Fortuna project on a server for you to host on and access on the Internet. As of writing this wiki, currently v1.0 is being hosted on a **Digital Ocean droplet using using Ubuntu Linux v18.04**, so this guide is going to be more tailored towards setting up a new droplet and hosting it there. However, I feel that the more general sections will still be useful for everyone.
+This section of the wiki deals with setting up the Fortuna project on a server for you to host on and access on the Internet. As of writing this wiki, currently v1.0 is being hosted on a **Digital Ocean droplet using using Ubuntu Linux v18.04**, so this guide is going to be more tailored towards setting up a new droplet with that OS and hosting it there. However, I feel that the more general sections will still be useful for everyone.
 
 **_The only thing I would recommend_** is to be familiar with running commands on the Linux environment, but I'll do as much as I can to make this guide as easy as possible so that you don't necessarily need to be.
 
