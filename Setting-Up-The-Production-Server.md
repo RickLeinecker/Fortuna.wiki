@@ -22,7 +22,7 @@ This page will be divided into the following sections:
 
 Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
 
-**So there are a couple of things that should be already done before going on:**
+**So there are a couple of things that should be already done before going on to the initial server setup:**
 * You should have already have the Digital Ocean droplet created (typically done together with your sponsor).
   * I recommend having the initial `root` password sent via email then changing it to something good upon initial login. We will be creating a non-root account and setting up the password/SSH key authentication for that account later in this guide. 
 * Have your **server's IP address** (given to you on your droplet creation).
