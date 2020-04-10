@@ -123,7 +123,7 @@ If you make the initial connection, you should be prompted with your password. E
 $ sudo COMMAND
 ```
 
-With this, you shouldn't need to be logged in as `root` to do any more things, and you can do them as `derp`. Close the terminal where you're logged in as `root`, and continue on as `derp` unless specified otherwise. Keep a strong password for `root` in handy just in case anything bad happens to `derp`.
+With this, you shouldn't need to be logged in as `root` to do any more things, and later commands will be written as if you're logged in as `derp`. Close the terminal where you're logged in as `root`, and continue on as `derp` unless specified otherwise. Keep a strong password for `root` in handy just in case anything bad happens to `derp`.
 
 ## (Optional): Set Up Login To New User Using SSH Authentication
 
@@ -135,4 +135,121 @@ As this process is an optional step, I'll just link a general guide to it [here]
 
 # Setting Up Production Environment
 
-Now that your server is set up, we need to configure the server to 
+Now that your server is set up, we need to configure the server's environment to support building the Fortuna project. As of v1.0 this project is utilizes the MERN stack (MongoDB, Express.js, React, and Node.js). We'll also need to get the repository itself from Github. So the initial things that we need to get started will be:
+* MongoDB
+* Node.js
+* Git
+
+## Prep Steps
+
+Before installing anything new, it's always a good thing to make sure the server is updated with the latest general and security updates. You can do this by typing:
+```
+$ sudo apt update && sudo apt upgrade
+``` 
+You will be prompted to authenticate using your account password. (You'll only need to re-authenticate once in a while after the first time (in that login session) you do a command requiring `sudo`) If any confirmations also occur, confirm them.
+
+It's recommended to do this whenever you log in to the server. Sounds tedious/annoying right? Don't worry, I'll have steps later to set up automatic updates for the server, you lazy couch potato. 😝
+
+## Installing Git
+
+The first thing really should be to install Git if it isn't already present:
+```
+sudo apt install git
+```
+Accept any confirmations that might occur. Quick and easy instructions, right? Trust me, the next one is a bit longer than this.
+
+## Installing MongoDB
+
+The following instructions are shortened from the guide [here](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/) from MongoDB's website.
+
+Import the public key for MongoDB so the `apt` package manager can use it:
+```
+$ wget -qO - https://www.mongodb.org/static/pgp/server-4.2.asc | sudo apt-key add -
+```
+
+**If you run into an error where the server whines that `gnupg` isn't installed**, install `gnupg` below, then try the above command again:
+```
+$ sudo apt install gnupg
+```
+
+Run this command to add the repository list for MongoDB:
+```
+$ echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu bionic/mongodb-org/4.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-4.2.list
+```
+
+Then update the local package database:
+```
+$ sudo apt update
+```
+
+Then install MongoDB with this command. the `-y` tag skips asking for your confirmation to install:
+```
+$ sudo apt install -y mongodb-org
+```
+
+After MongoDB is installed, you can start the `mongod` process (yeah I know not mongodb, go figure):
+```
+$ sudo systemctl start mongod
+```
+
+**If for some reason it failed with the following prompt:**
+```
+Failed to start mongod.service: Unit mongod.service not found.
+```
+Run this command, then try the above command again:
+```
+$ sudo systemctl daemon-reload
+```
+
+Quickly verify that MongoDB is running:
+```
+$ sudo systemctl status mongod
+```
+You should see in the output that is says that it is running.
+
+At this point, whenever the server restarts, you'll need to manually turn on the MongoDB server. This is annoying, so enable it to start up on its own on reboot:
+```
+$ sudo systemctl enable mongod
+```
+
+Finally, confirm that you can access the `mongo` shell:
+```
+$ mongo
+```
+Press `CTRL+C` to exit the shell.
+
+## Installing Node.js
+
+Instructions here are simplified from the ones [here](https://github.com/nodesource/distributions/blob/master/README.md) in the NodeSource Node.js repository. This installation contains both the Node.js execution environment as well as the Node Package Manager (NPM), so you don't need to install them separately.
+
+Grab the installation file from NodeSource (as of this Wiki entry, v13.x is the most recent, use whatever major update is the most recent from NodeSource):
+```
+$ curl -sL https://deb.nodesource.com/setup_13.x | sudo -E bash -
+```
+
+If for some reason you don't have `curl`, install `curl`, then do the above line again:
+```
+$ sudo apt install curl
+```
+
+Install Node.js:
+```
+sudo apt install nodejs
+```
+Accept any confirmations if they come up.
+
+Install Build-Essential Tools. Typically this is an optional thing to do, but some NPM packages in Fortuna require this to install correctly:
+```
+sudo apt install -y build-essential
+```
+
+Lastly, confirm that Node.js and NPM are installed by checking their versions:
+```
+$ node -v
+```
+If `node` didn't work, try `nodejs`, forgot which one to use. 🤷 
+```
+$ npm -v
+```
+
+### With that the general production environment is set up! Huzzah!!!! 🍻 
