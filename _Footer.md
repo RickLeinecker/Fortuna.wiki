@@ -1,1 +1,1 @@
-This guide was made with ❤️ by [Derplime](https://github.com/Derplime)
+This Wiki was made with ❤️ by [Derplime](https://github.com/Derplime)
