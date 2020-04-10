@@ -1,5 +1,3 @@
-# Bug Reporting
-
 This section of the wiki deals with reporting bugs that may occur on Fortuna during or after development.
 
 ***Note: These are just guidelines, you can work however you like, but some instructions to fall back on are nice to have.***
