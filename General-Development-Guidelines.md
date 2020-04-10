@@ -19,7 +19,7 @@ Issues should be created for any work to be done. They can be made in the **Issu
 
 You can also create an issue for yourself, but ***make sure there isn't an issue that covers what you're planning to work on already.***
 
-When creating an issue, also include a label for the issue. The labels are already created for everyone's parts. After that, include the issue in the Fortuna Development Project to link the issue into the board.
+When creating an issue, also include a label for the issue. The labels are already created for everyone's parts. After that, include the issue in the Fortuna Development Project to link the issue into the board. Lastly, if you have defined milestones for your project, link it to whatever milestone this is a related to.
 
 ### Creating A Branch For Your Issue
 
@@ -53,7 +53,7 @@ In the end, you'll have one of three choices:
 
 ### Make Your Pull Request
 
-Once you pulled the `master` branch in and fixed any merge conflicts, make sure your remote branch is updated with your local branch. After that, you can make your pull request to merge your branch into the `master` branch on GitHub.
+Once you pulled the `master` branch in and fixed any merge conflicts, make sure your remote branch is updated with your local branch. After that, you can make your pull request to merge your branch into the `master` branch on GitHub. When you create a pull request, a generic template should load up for you with predefined fields for you to use.
 
 There are a couple of things you should do when making your pull request:
 * Make a link in the pull request to the issue you are working on.
@@ -61,7 +61,7 @@ There are a couple of things you should do when making your pull request:
 * A brief description of the implementation. Short, but enough for us to understand.
 * A description of a way to verify that the implementation is working as it should.
 
-After all this is done, you can finalize your pull request by adding any requested reviewers and labels. After that, include the issue in the Fortuna Development Project to link the issue into the board. Then you can submit the pull request. Be sure to communicate out to anyone you want to specifically review the pull request.
+After all this is done, you can finalize your pull request by adding any requested reviewers and labels. After that, include the issue in the Fortuna Development Project to link the issue into the board. Then add it to the a related milestone you have defined, if possible. Then you can submit the pull request. Be sure to communicate out to anyone you want to specifically review the pull request.
 
 ### Update Branch With Requested Changes
 
@@ -79,5 +79,5 @@ Once your pull request is merged successfully, there is no need to keep the spec
 ## Bug Fixing
 
 Essentially the same steps as above, just with a couple of specific details:
-* When creating an issue, there will be a different board to add the bug-related issues to.
+* When creating an issue, there will be a specific option for reporting a bug. Which will open up a template that has some predefined fields for you to use.
 * When naming a branch, typically use the format `bugfix/work-to-be-done`.
