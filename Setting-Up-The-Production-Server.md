@@ -26,7 +26,7 @@ Yes! Deployment time! Time to host the website! Exciting, right! I bet it is.
 * Have your **server's IP address** (given to you on your droplet creation).
 * Have the `root` password you replace the initial `root` password (see first bullet) with.
 * **A way to SSH into your server.**
-  * This really depends on the environment you're developing on. So typically you'll use a command line to do this. Off the top of my head you can use the following based on your Operating System:
+  * This really depends on the environment you're developing on. So typically you'll use a console environment to do this. Off the top of my head you can use the following based on your Operating System:
     * **Linux:** Search Terminal or press `CTRL+ALT+T`.
     * **macOS:** Search Terminal
     * **Windows:** You have a couple of options:
@@ -132,3 +132,7 @@ This is optional as you can continue on this guide with a password login, but a 
 As this process is an optional step, I'll just link a general guide to it [here](https://www.digitalocean.com/community/tutorials/how-to-set-up-ssh-keys-on-ubuntu-1804).
 
 ### With that, you have completed the initial server set up! Praise the Sun! \O/
+
+# Setting Up Production Environment
+
+Now that your server is set up, we need to configure the server to 
