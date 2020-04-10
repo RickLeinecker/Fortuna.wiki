@@ -57,7 +57,7 @@ Once you pulled the `master` branch in and fixed any merge conflicts, make sure 
 
 There are a couple of things you should do when making your pull request:
 * Make a link in the pull request to the issue you are working on.
-  * You can do this by writing `Closes #{Issue Number}`, where `{Issue Number}` is the number of the issue in the **Issues** tab. The `Closes` keyword will link the pull request to the issue and automatically close the it when the pull request is merged.
+  * You can do this by writing `Resolves #{Issue Number}`, where `{Issue Number}` is the number of the issue in the **Issues** tab. The `Resolves` keyword will link the pull request to the issue and automatically close the it when the pull request is merged.
 * A brief description of the implementation. Short, but enough for us to understand.
 * A description of a way to verify that the implementation is working as it should.
 
