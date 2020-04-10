@@ -51,12 +51,12 @@ If a warning appears about host authenticity appears, just accept it. The connec
 
 The first thing we should do now is make a non-root user to use for any future logins. It's not that using `root` directly is bad, it's just that with it's unrestricted nature, you might do something unintentionally while configuring the server that might break the droplet. Don't worry, we'll give it all the necessary `root` powers to do things that might need any escalated privileges.
 
-This guide will use the account named `derp`, but you can use whatever you want. So create you new user like this:
+This guide will use the account named `derp`, but you can use whatever you want. So create your new user like this:
 ```
 $ adduser derp
 ```
 
-You will be prompted with a few questions, like setting it's password and whatnot. Fill out any additional information as you please, but really the most important thing is setting a strong password for it.
+You will be prompted with a few questions, like setting its password and whatnot. Fill out any additional information as you please, but really the most important thing is setting a strong password for it.
 
 ## Endowing the New User With `root` Powers
 
