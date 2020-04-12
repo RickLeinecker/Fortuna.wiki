@@ -2,8 +2,6 @@ The majority of the code for this project will be JavaScript. To be able to deve
 
 **Note: Code blocks may look a little weird due to just copy/pasting from the design document.**
 
-**_As a friendly reminder: These are guidelines. Their purpose is for consistency and work optimization purposes._**
-
 ## Whitespace
 To indent new lines, we will use tabs instead of spaces. This applies for if, for, and switch statements. A single tab will be used in a block inside these statements. For example:
 ```javascript
