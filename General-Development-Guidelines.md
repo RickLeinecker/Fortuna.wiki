@@ -79,5 +79,5 @@ Once your pull request is merged successfully, there is no need to keep the spec
 ## Bug Fixing
 
 Essentially the same steps as above, just with a couple of specific details:
-* When creating an issue, there will be a specific option for reporting a bug. Which will open up a template that has some predefined fields for you to use. See [[Bug Reporting|Bug Reporting]] for more details.
+* When creating an issue, there will be a specific option for reporting a bug. That option will open up a template that has some predefined fields for you to use related to reporting the bug. See [[Bug Reporting|Bug Reporting]] for more details.
 * When naming a branch, typically use the format `bugfix/work-to-be-done`.
