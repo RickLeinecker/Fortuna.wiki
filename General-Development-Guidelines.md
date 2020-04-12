@@ -44,7 +44,7 @@ Once you finish your implementation. It's good to pull the most updated version 
 
 ### Resolving Merge Conflicts
 
-Ah, the dreaded merge conflict. The reasons these happen are too much to list. The typical reason for these is that a file that you're currently editing has also been edited by someone else when you pulled a branch into yours (in this case, `master`). 
+Ah, the dreaded merge conflict. The reasons these happen are too much to list. The typical reason for a merge conflict is that a file that you're currently editing has also been edited by someone else when you pulled a branch into yours (in this case, `master`). 
 
 In the end, you'll have one of three choices:
 * Use only the edits **in the file you're pulling in** (in our case, the `master` branch version)
