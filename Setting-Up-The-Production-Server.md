@@ -785,7 +785,7 @@ That you can see the served Fortuna front-end and you can interact with the site
 
 _**If you're able to: Congratulations! You've successfully set up the server and deployed Fortuna!**_
 
-# Maintenence
+# Maintenance
 
 This section just has a couple of things that I've included/or wanted to include when it comes to maintaining the server.
 
