@@ -8,7 +8,7 @@ Pages currently in this Wiki:
 
 - [[Bug Reporting:|Bug Reporting]] Done, just needs optional linking for tl;dr steps, pictures, etc.
 
-- [[Setting Up The Production Server|Setting Up The Production Server]]: In progress.
+- [[Setting Up The Production Server|Setting Up The Production Server]]: Done. Just need optional clean up.
 
 - [[Setting Up Your Development Environment|Setting Up Your Development Environment]]: Initial page for linking.
 
