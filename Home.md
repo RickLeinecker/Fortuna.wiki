@@ -1,6 +1,6 @@
-Welcome to the Fortuna wiki!
+Welcome to the Fortuna Wiki!
 
-Pages currently in progress:
+Pages currently in this Wiki:
 
 - [[Development Guidelines:|General Development Guidelines]] Done, probably just needs clarification, pictures, etc.
 
