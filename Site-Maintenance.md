@@ -50,7 +50,7 @@ And confirm the `index.html` is being hit. That's all! Then just remember to do 
 
 Similar to maintaining your local database with MongoDB Compass, you can maintain the server database with it as well. Users with SSH access to the server can create an SSH tunnel from a local port on their computer to the port for the database.
 
-In your bash console environment you run this command to do this (using `derp` example from Production Guide):
+In your bash console environment on your computer you run this command to do this (using `derp` example from Production Guide):
 ```
 $ ssh -L LOCAL_PORT:localhost:DB_PORT derp@derp.com -f -N
 ```
