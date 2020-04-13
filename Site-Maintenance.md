@@ -45,3 +45,16 @@ OR
 www.derp.com
 ```
 And confirm the `index.html` is being hit. That's all! Then just remember to do the reverse when bringing the site back up after updating it!
+
+## Maintaining The Server Database
+
+Similar to maintaining your local database with MongoDB Compass, you can maintain the server database with it as well. Users with SSL access to the server can create an SSL tunnel from a local port on their computer to the port for the database.
+
+In your bash console environment you run this command to do this (using `derp` example from Production Guide):
+```
+$ ssh -L LOCAL_PORT:localhost:DB_PORT derp@derp.com -f -N
+```
+Where `LOCAL_PORT` is an arbitrarily selected port on your computer, and `DB_PORT` is the port where your MongoDB is set up for.
+
+Once that's done, you can connect to the DB on the server by making a connection in MongoDB Compass like this. In this example, `LOCAL_PORT` is `4321`:
+![image](https://user-images.githubusercontent.com/24559442/79169977-f621fb80-7dbb-11ea-8097-9ab716a081ef.png)
