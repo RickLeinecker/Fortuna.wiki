@@ -646,11 +646,15 @@ Ensure that the process is enabled to start on its own on reboot:
 ```
 $ sudo systemctl enable pm2-derp
 ```
-Also ensure that it's running correctly:
+
+At this point, to make sure, reboot the server the server:
+```
+$ sudo reboot
+```
+When you log back in, check the status of `pm2-derp`:
 ```
 $ sudo systemctl status pm2-derp
 ```
-Confirm it's running without errors.
 
 The last thing we need to do is configure the Nginx server block to use the `pm2` processes. Go to the server block file:
 ```
