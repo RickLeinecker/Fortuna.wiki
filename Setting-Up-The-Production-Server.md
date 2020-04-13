@@ -706,6 +706,7 @@ upstream react_upstream {
 }
 ```
 This defines the place where the `server` PM2 process is serving the compact React front-end.
+**_Disclaimer Note:_ In some environments, running a `serve` as a PM2 process sets the port to `8080` instead of `5000`.**
 ```
         location / {
                 # try_files $uri $uri/ =404;
