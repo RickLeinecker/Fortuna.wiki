@@ -54,7 +54,7 @@ In your bash console environment on your computer you run this command to do thi
 ```
 $ ssh -L LOCAL_PORT:localhost:DB_PORT derp@derp.com -f -N
 ```
-Where `LOCAL_PORT` is an arbitrarily selected port on your computer, and `DB_PORT` is the port where your MongoDB is set up for on the server.
+Where `LOCAL_PORT` is an arbitrarily selected port on your computer, and `DB_PORT` is the port where your MongoDB is set up for on the server. The default port is `27017`
 
 Once that's done, you can connect to the DB on the server by making a connection in MongoDB Compass like this. In this example, `LOCAL_PORT` is `4321`:
 ![image](https://user-images.githubusercontent.com/24559442/79169977-f621fb80-7dbb-11ea-8097-9ab716a081ef.png)
