@@ -5,7 +5,7 @@ Hello there!
 This section of the wiki will briefly instruct how to set up your development environment for Fortuna.
 
 **_Some General Notes:_**
-* ** I'll only be describing the general setup from the Windows with WSL perspective.** In the event future groups are using other utilities external to the codebase (i.e. Docker) you will need to add instructions specific to that yourselves.
+* **I'll only be describing the general setup from the Windows with WSL perspective.** In the event future groups are using other utilities external to the codebase (i.e. Docker) you will need to add instructions specific to that yourselves.
 * **_As always, this isn't a complete comprehensive guide to do everything._** I'll be going through things quickly as if you are familiar with them. If there are things that require a bit more detail, I'll likely be lazy and include links, or just name them out specifically so you can search for material on it yourself.
 
 # Table of Contents
@@ -14,8 +14,6 @@ This section of the wiki will briefly instruct how to set up your development en
 * [[Running Fortuna|Setting Up Your Development Environment#Run Fortuna Locally]]
 
 # Initial Setups
-
-Alright here we go...
 
 ## Install Windows Sub-System For Linux
 
@@ -135,6 +133,6 @@ Your default browser should open a tab to localhost:3000 and the local site shou
 
 # Importing/Exporting Database Data
 
-We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database.
+We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the on in production (See [[Site Maintenance|Site Maintenance]]).
 
 The most recent database dumps are on the project's Google Drive.
