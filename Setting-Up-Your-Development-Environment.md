@@ -134,6 +134,6 @@ Your default browser should open a tab to localhost:3000 and the local site shou
 
 # Importing or Exporting Database Data
 
-We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the on in production (See [[Site Maintenance|Site Maintenance]]).
+We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the one in production (See [[Site Maintenance|Site Maintenance]]).
 
 The most recent database dumps are on the project's Google Drive.
