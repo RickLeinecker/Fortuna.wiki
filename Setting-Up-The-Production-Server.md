@@ -9,6 +9,7 @@ This section of the wiki deals with setting up the Fortuna project on a server f
 **_Some general notes:_**
 * **I'll be making things as generic as possible, I feel it is pretty straightforward when it comes to what you can customize yourself when it comes to naming, passwords and other things.**
 * **While I say I'll make it as easy as possible to follow, _this isn't a complete comprehensive guide to do everything_. I know myself, and as this drags on, I'll likely get lazier and less detailed. I'll put links where I can to different sites, as well as link my resources at the bottom, but some things will require a bit of searching on your part too (or within the linked resources) :)**
+* **This should also go without saying, but be sure to update this as well as the other wiki pages as processes are changed!**
 
 # Table of Contents
 
