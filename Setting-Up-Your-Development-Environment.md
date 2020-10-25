@@ -68,7 +68,7 @@ You may or may not run into issues like these when initially using or trying to 
 
 Since it's likely that versions will have changed since reading this, instructions are [here](https://github.com/nodesource/distributions/blob/master/README.md) in the NodeSource Node.js repository. This installation contains both the Node.js execution environment as well as the Node Package Manager (NPM), so you don't need to install them separately.
 
-Just choose your OS, in this case, Ubuntu. As for the version, you all decide on what one to use, but on the safe side, either you all go for the most recent version or the most stable version.
+Just choose your OS, in this case, Ubuntu and whatever version you all chose to use. As for the Node version, you all decide on what one to use, but on the safe side, either you all go for the most recent version or the most stable version.
 
 # Setting Up Fortuna Locally
 
