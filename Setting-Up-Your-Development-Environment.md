@@ -12,6 +12,7 @@ This section of the wiki will briefly instruct how to set up your development en
 * [[Initial Setups|Setting Up Your Development Environment#Initial Setups]]
 * [[Setting Up Fortuna|Setting Up Your Development Environment#Setting Up Fortuna Locally]]
 * [[Running Fortuna|Setting Up Your Development Environment#Run Fortuna Locally]]
+* [[Importing or Exporting Database Data|Setting Up Your Development Environment#Importing or Exporting Database Data]]
 
 # Initial Setups
 
@@ -131,7 +132,7 @@ $ npm start
 
 Your default browser should open a tab to localhost:3000 and the local site should load.
 
-# Importing/Exporting Database Data
+# Importing or Exporting Database Data
 
 We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the on in production (See [[Site Maintenance|Site Maintenance]]).
 
