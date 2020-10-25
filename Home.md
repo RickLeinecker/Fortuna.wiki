@@ -10,7 +10,7 @@ Pages currently in this Wiki:
 
 - [[Setting Up The Production Server|Setting Up The Production Server]]: Done. Just needs optional clean up.
 
-- [[Setting Up Your Development Environment|Setting Up Your Development Environment]]: Initial page for linking.
+- [[Setting Up Your Development Environment|Setting Up Your Development Environment]]: Quick Draft done for v2.0 team.
 
 - [[Site Maintenance|Site Maintenance]]: Done. Adding any things that come to mind.
 
