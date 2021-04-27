@@ -8,9 +8,9 @@ Pages currently in this Wiki:
 
 - [[Bug Reporting:|Bug Reporting]] Done, just needs optional linking for tl;dr steps, pictures, etc.
 
-- [[Setting Up The Production Server|Setting Up The Production Server]]: Done. Just needs optional clean up.
+- [[Setting Up The Production Server|Setting Up The Production Server]]: Edited by Version 2 Team
 
-- [[Setting Up Your Development Environment|Setting Up Your Development Environment]]: Quick Draft done for v2.0 team.
+- [[Setting Up Your Development Environment|Setting Up Your Development Environment]]: Edited by Version 2 Team
 
-- [[Site Maintenance|Site Maintenance]]: Done. Adding any things that come to mind.
+- [[Site Maintenance|Site Maintenance]]: Edited by Version 2 Team
 
