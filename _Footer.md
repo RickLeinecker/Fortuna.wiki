@@ -1,1 +1,0 @@
-This Wiki was made with ❤️ by [Derplime](https://github.com/Derplime)
