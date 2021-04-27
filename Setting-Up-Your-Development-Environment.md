@@ -58,20 +58,20 @@ $ git clone git@github.com:RickLeinecker/Fortuna.git
 ```
 
 # Install Docker
-## 1. Install docker by going to Docker Desktop for Mac and Windows | Docker or using the command-line
-## 2. Make sure the proper .env files are in the frontend folder and the backend folder
-## 3. Once the docker daemon is running, in the root fortuna folder type in:
-```docker-compose up –build```
-4. Go to localhost:3000 and the site should be up and running
+1. Install docker by going to Docker https://www.docker.com/products/docker-desktop or using the command-line
+2. Make sure the proper .env files are in the frontend folder and the backend folder
+3. Once the docker daemon is running, in the root fortuna folder type in:
+```
+docker-compose up –build
+```
+4.Go to localhost:3000 and the site should be up and running
 
 ## For the Environment Variables
 
-As you know, we store important environment variables in a `.env` file that is only accessible by direct contributors to the project. It's time to bring that file from your computer to the `Fortuna/` directory in your computer.
-
-The most recent file should be in the project's Google Drive, under Development Files. Download that file and place it in the Fortuna/ directory of your local repository.
+The most recent file should be in the project's Google Drive within the version 2 folder. There will be an .env file listed for the backend docker container and the frontend docker container. After copying the appropriate .env files to the correct folders, change the names from backend.env and frontend.env to just .env
 
 # Importing or Exporting Database Data
 
-We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the one in production (See [[Site Maintenance|Site Maintenance]]).
+We used [MongoDB Compass](https://www.mongodb.com/products/compass) to Import/Export/Edit our local database as well as the one in production.
 
-The most recent database dumps are on the project's Google Drive.
+The most recent database dumps are on the project's Google Drive in the fortuna version 2 folder.
