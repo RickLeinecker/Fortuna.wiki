@@ -58,14 +58,12 @@ $ git clone git@github.com:RickLeinecker/Fortuna.git
 ```
 
 # Install Docker
-1. Install docker by going to Docker Desktop for Mac and Windows | Docker or using the command-line
-```
-2. Make sure the proper .env files are in the frontend folder and the backend folder
-```
-3. Once the docker daemon is running, in the root fortuna folder type in: docker-compose up –build
+## 1. Install docker by going to Docker Desktop for Mac and Windows | Docker or using the command-line
+## 2. Make sure the proper .env files are in the frontend folder and the backend folder
+## 3. Once the docker daemon is running, in the root fortuna folder type in: 
+docker-compose up –build
 ```
 4. Go to localhost:3000 and the site should be up and running
-```
 
 ## For the Environment Variables
 
