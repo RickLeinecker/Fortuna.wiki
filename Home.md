@@ -2,11 +2,11 @@ Welcome to the Fortuna Wiki!
 
 Pages currently in this Wiki:
 
-- [[Development Guidelines:|General Development Guidelines]] Done, probably just needs clarification, pictures, etc.
+- [[Development Guidelines:|General Development Guidelines]] Done, probably just needs clarification, pictures, etc. (Version 1 Team)
 
-- [[Code Styling Guidelines:|Code Styling Guidelines]] Done
+- [[Code Styling Guidelines:|Code Styling Guidelines]] Done (Version 1 Team)
 
-- [[Bug Reporting:|Bug Reporting]] Done, just needs optional linking for tl;dr steps, pictures, etc.
+- [[Bug Reporting:|Bug Reporting]] Done, just needs optional linking for tl;dr steps, pictures, etc. (Version 1 Team)
 
 - [[Setting Up The Production Server|Setting Up The Production Server]]: Edited by Version 2 Team
 
