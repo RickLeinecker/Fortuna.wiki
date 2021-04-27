@@ -30,7 +30,40 @@ make run-production
 
 The site should now be live.
 
-## Note:
-For now you will see the logs for the containers after running the images so you will need to just close the terminal instead of pressing ctrl+c to get back to your own terminal. The -d flag needs to be added in the right place within the docker command in the make file. Leaving this note up for now until its added. After its added, you can just type ```exit``` in the droplet to exit the droplet.
+## Take down server
+To stop the containers, just type:
+```
+make stop-production
+```
+and that will stop all containers, and bring down the site.
 
+## Certs
+
+When in an un-stable production environment for testing, use the acme staging endpoint in the caddyfile to avoid being rate limited. 
+
+In a stable production environment use the production endpoint
+
+For development: https://acme-staging-v02.api.letsencrypt.org/directory
+
+For production: https://acme-v02.api.letsencrypt.org/directory
+
+## Logs
+
+To see logs of running containers in the production environment first type:
+```
+docker ps
+```
+This will show a list of all running containers and their container IDs
+
+Copy the container ID of the specific container and then type:
+```
+ docker container logs -f <containerID>
+```
+
+so for example if you wanted to check the logs of a container with ID 12345 you would type:
+```
+docker container logs -f 12345
+```
+
+This will show live logs of that container.
 
